@@ -1,0 +1,255 @@
+import { useState } from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  ScrollView,
+  Alert,
+} from 'react-native';
+import { CardHouseMove } from '../../components/CardHouseMove';
+import { colors } from '../../themes/colors';
+import { styles } from './style';
+
+const FILTROS = ['Vegetariano', 'Favoritos da casa', 'Até R$ 45'];
+
+const ABAS_SECAO = [
+  'Aberturas (Entradas)',
+  'Meio-Jogo (Burgers & Pizzas)',
+  'Finais',
+];
+
+const ABERTURAS = [
+  {
+    id: '1',
+    codigo: 'A2',
+    titulo: 'Focaccia Alecrim',
+    nota: '4.8',
+    descricao: 'Fermentação longa, azeite...',
+    preco: 'R$ 28,00',
+  },
+];
+
+const MEIO_JOGO = [
+  {
+    id: '2',
+    codigo: 'D4',
+    titulo: 'Burger Gambito',
+    nota: '4.9',
+    descricao: 'Blend angus na brasa, meia cura e...',
+    preco: 'R$ 44,00',
+  },
+  {
+    id: '3',
+    codigo: 'C5',
+    titulo: 'Pizza Torre',
+    nota: '4.9',
+    descricao: 'Fermentação 48h, mozzarella de...',
+    preco: 'R$ 52,00',
+  },
+];
+
+const FINAIS = [
+  {
+    id: '4',
+    codigo: 'G1',
+    titulo: 'Tiramisù da Casa',
+    nota: '5.0',
+    descricao: 'Mascarpone fresco, espresso da...',
+    preco: 'R$ 32,00',
+  },
+];
+
+export const MenuScreen = ({ onNavigateHome, onOpenDetails }) => {
+  const [busca, setBusca] = useState('');
+  const [filtroAtivo, setFiltroAtivo] = useState('Favoritos da casa');
+  const [abaAtiva, setAbaAtiva] = useState('Aberturas (Entradas)');
+  const [bagCount, setBagCount] = useState(2);
+
+  return (
+    <View style={styles.safeArea}>
+      <ScrollView
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* Header */}
+        <View style={styles.header}>
+          <Text style={styles.titulo}>Cardápio</Text>
+          <View style={styles.itensRow}>
+            <Text style={styles.itensTexto}>14 ITENS</Text>
+            <Text style={styles.brandIcon}>♖</Text>
+          </View>
+        </View>
+
+        {/* Busca */}
+        <View style={styles.searchBox}>
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Buscar pratos ou ingredientes..."
+            placeholderTextColor={colors.textMuted}
+            value={busca}
+            onChangeText={setBusca}
+          />
+          <Text style={styles.searchIcon}>🔍</Text>
+        </View>
+
+        {/* Filtros */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.filtrosRow}
+        >
+          {FILTROS.map((filtro) => {
+            const ativo = filtroAtivo === filtro;
+            return (
+              <TouchableOpacity
+                key={filtro}
+                style={[styles.filtroChip, ativo && styles.filtroChipAtivo]}
+                onPress={() => setFiltroAtivo(filtro)}
+                activeOpacity={0.85}
+              >
+                <Text style={[styles.filtroTexto, ativo && styles.filtroTextoAtivo]}>
+                  {filtro}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+
+        {/* Abas de Seção */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.abasContainer}
+          contentContainerStyle={styles.abasRow}
+        >
+          {ABAS_SECAO.map((aba) => {
+            const ativa = abaAtiva === aba;
+            return (
+              <TouchableOpacity
+                key={aba}
+                style={[styles.abaItem, ativa && styles.abaItemAtiva]}
+                onPress={() => setAbaAtiva(aba)}
+                activeOpacity={0.8}
+              >
+                <Text style={[styles.abaTexto, ativa && styles.abaTextoAtivo]}>
+                  {aba}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+
+        {/* 01 · Aberturas */}
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>01 · Aberturas (02)</Text>
+          <Text style={styles.sectionCode}>A1–A5</Text>
+        </View>
+        {ABERTURAS.map((item) => (
+          <CardHouseMove
+            key={item.id}
+            codigo={item.codigo}
+            titulo={item.titulo}
+            nota={item.nota}
+            descricao={item.descricao}
+            preco={item.preco}
+            onAdd={() => setBagCount((prev) => prev + 1)}
+            onPress={() =>
+              onOpenDetails ? onOpenDetails(item) : Alert.alert(item.titulo, item.descricao)
+            }
+          />
+        ))}
+
+        <View style={styles.divider} />
+
+        {/* 02 · Meio-Jogo */}
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>02 · Meio-Jogo (03)</Text>
+          <Text style={styles.sectionCode}>C4–E5</Text>
+        </View>
+        {MEIO_JOGO.map((item) => (
+          <CardHouseMove
+            key={item.id}
+            codigo={item.codigo}
+            titulo={item.titulo}
+            nota={item.nota}
+            descricao={item.descricao}
+            preco={item.preco}
+            onAdd={() => setBagCount((prev) => prev + 1)}
+            onPress={() =>
+              onOpenDetails ? onOpenDetails(item) : Alert.alert(item.titulo, item.descricao)
+            }
+          />
+        ))}
+
+        {/* 03 · Finais */}
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>03 · Finais (01)</Text>
+          <Text style={styles.sectionCode}>G1</Text>
+        </View>
+        {FINAIS.map((item) => (
+          <CardHouseMove
+            key={item.id}
+            codigo={item.codigo}
+            titulo={item.titulo}
+            nota={item.nota}
+            descricao={item.descricao}
+            preco={item.preco}
+            onAdd={() => setBagCount((prev) => prev + 1)}
+            onPress={() =>
+              onOpenDetails ? onOpenDetails(item) : Alert.alert(item.titulo, item.descricao)
+            }
+          />
+        ))}
+      </ScrollView>
+
+      {/* Barra flutuante da sacola */}
+      <TouchableOpacity
+        style={styles.sacolaBar}
+        onPress={() => Alert.alert('Sacola', `${bagCount} itens na sacola`)}
+        activeOpacity={0.9}
+      >
+        <Text style={styles.sacolaTexto}>{bagCount} itens na sacola • R$ 96,00</Text>
+        <Text style={styles.sacolaLink}>Ver sacola →</Text>
+      </TouchableOpacity>
+
+      {/* Bottom Navigation */}
+      <View style={styles.bottomBar}>
+        {[
+          { label: 'Início', icon: '⌂' },
+          { label: 'Cardápio', icon: '📖' },
+          { label: 'Sacola', icon: '🛍', badge: bagCount },
+          { label: 'Pedidos', icon: '📄' },
+        ].map((tab) => {
+          const isActive = tab.label === 'Cardápio';
+          return (
+            <TouchableOpacity
+              key={tab.label}
+              style={styles.bottomTab}
+              onPress={() => {
+                if (tab.label === 'Início' && onNavigateHome) {
+                  onNavigateHome();
+                }
+              }}
+              activeOpacity={0.8}
+            >
+              <View style={styles.bottomIconWrapper}>
+                <Text style={[styles.bottomIcon, isActive && styles.bottomIconActive]}>
+                  {tab.icon}
+                </Text>
+                {tab.badge ? (
+                  <View style={styles.badge}>
+                    <Text style={styles.badgeText}>{tab.badge}</Text>
+                  </View>
+                ) : null}
+              </View>
+              <Text style={[styles.bottomLabel, isActive && styles.bottomLabelActive]}>
+                {tab.label}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+    </View>
+  );
+};
