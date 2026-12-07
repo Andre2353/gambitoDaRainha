@@ -60,7 +60,7 @@ const FINAIS = [
   },
 ];
 
-export const MenuScreen = ({ onNavigateHome, onOpenDetails }) => {
+export const MenuScreen = ({ onNavigateHome, onNavigateCart, onOpenDetails }) => {
   const [busca, setBusca] = useState('');
   const [filtroAtivo, setFiltroAtivo] = useState('Favoritos da casa');
   const [abaAtiva, setAbaAtiva] = useState('Aberturas (Entradas)');
@@ -206,7 +206,13 @@ export const MenuScreen = ({ onNavigateHome, onOpenDetails }) => {
       {/* Barra flutuante da sacola */}
       <TouchableOpacity
         style={styles.sacolaBar}
-        onPress={() => Alert.alert('Sacola', `${bagCount} itens na sacola`)}
+        onPress={() => {
+          if (onNavigateCart) {
+            onNavigateCart();
+          } else {
+            Alert.alert('Sacola', `${bagCount} itens na sacola`);
+          }
+        }}
         activeOpacity={0.9}
       >
         <Text style={styles.sacolaTexto}>{bagCount} itens na sacola • R$ 96,00</Text>
@@ -229,6 +235,8 @@ export const MenuScreen = ({ onNavigateHome, onOpenDetails }) => {
               onPress={() => {
                 if (tab.label === 'Início' && onNavigateHome) {
                   onNavigateHome();
+                } else if (tab.label === 'Sacola' && onNavigateCart) {
+                  onNavigateCart();
                 }
               }}
               activeOpacity={0.8}

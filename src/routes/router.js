@@ -3,6 +3,7 @@ import { LoginScreen } from '../screens/LoginScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { MenuScreen } from '../screens/MenuScreen';
 import { DetailsProductScreen } from '../screens/DetailsProductScreen';
+import { CartScreen } from '../screens/CartScreen';
 
 export const AppRouter = () => {
   const [currentRoute, setCurrentRoute] = useState('Login');
@@ -14,6 +15,15 @@ export const AppRouter = () => {
     setPreviousRoute(origem);
     setCurrentRoute('Details');
   };
+
+  const abrirSacola = (origem) => {
+    setPreviousRoute(origem);
+    setCurrentRoute('Cart');
+  };
+
+  if (currentRoute === 'Cart') {
+    return <CartScreen onBack={() => setCurrentRoute(previousRoute)} />;
+  }
 
   if (currentRoute === 'Details') {
     return (
@@ -28,6 +38,7 @@ export const AppRouter = () => {
     return (
       <HomeScreen
         onNavigateMenu={() => setCurrentRoute('Menu')}
+        onNavigateCart={() => abrirSacola('Home')}
         onOpenDetails={(produto) => abrirDetalhes(produto, 'Home')}
       />
     );
@@ -37,6 +48,7 @@ export const AppRouter = () => {
     return (
       <MenuScreen
         onNavigateHome={() => setCurrentRoute('Home')}
+        onNavigateCart={() => abrirSacola('Menu')}
         onOpenDetails={(produto) => abrirDetalhes(produto, 'Menu')}
       />
     );

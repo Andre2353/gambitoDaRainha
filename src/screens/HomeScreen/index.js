@@ -40,7 +40,7 @@ const HOUSE_MOVES = [
   },
 ];
 
-export const HomeScreen = ({ onNavigateMenu, onOpenDetails }) => {
+export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onOpenDetails }) => {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('Início');
@@ -196,6 +196,8 @@ export const HomeScreen = ({ onNavigateMenu, onOpenDetails }) => {
               onPress={() => {
                 if (tab.label === 'Cardápio' && onNavigateMenu) {
                   onNavigateMenu();
+                } else if (tab.label === 'Sacola' && onNavigateCart) {
+                  onNavigateCart();
                 } else {
                   setActiveTab(tab.label);
                 }
