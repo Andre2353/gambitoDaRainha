@@ -10,7 +10,7 @@ import {
   Alert,
 } from 'react-native';
 import { ButtonPrimary } from '../../components/ButtonPrimary';
-import { ButtonOutline } from '../../components/ButtonOutlne';
+import { ButtonOutline } from '../../components/ButtonOutline';
 import { colors } from '../../themes/colors';
 import { styles } from './style';
 
