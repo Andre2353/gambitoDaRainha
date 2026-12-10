@@ -1,5 +1,7 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Platform } from 'react-native';
 import { colors } from '../../themes/colors';
+
+const serifFont = Platform.OS === 'ios' ? 'Georgia' : 'serif';
 
 export const styles = StyleSheet.create({
   safeArea: {
@@ -34,24 +36,15 @@ export const styles = StyleSheet.create({
   brandGroup: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  brandTitle: {
-    fontSize: 15,
-    fontWeight: '700',
-    letterSpacing: 1,
-    color: colors.textPrimary,
-    marginRight: 4,
-  },
-  brandIcon: {
-    fontSize: 15,
-    color: colors.primary,
-    marginRight: 8,
+    gap: 10,
   },
   avatar: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
     backgroundColor: colors.tabActive,
+    borderWidth: 1.5,
+    borderColor: colors.gold,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -119,15 +112,16 @@ export const styles = StyleSheet.create({
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 17,
+    fontFamily: serifFont,
+    fontSize: 19,
     fontWeight: '700',
     color: colors.textPrimary,
   },
   sectionTag: {
     fontSize: 10,
-    fontWeight: '600',
-    letterSpacing: 1,
-    color: colors.textMuted,
+    fontWeight: '700',
+    letterSpacing: 1.4,
+    color: colors.gold,
   },
   sectionLink: {
     fontSize: 12,

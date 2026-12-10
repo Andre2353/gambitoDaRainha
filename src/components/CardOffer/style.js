@@ -1,14 +1,21 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Platform } from 'react-native';
 import { colors } from '../../themes/colors';
+
+const serifFont = Platform.OS === 'ios' ? 'Georgia' : 'serif';
 
 export const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: 18,
     borderWidth: 1,
     borderColor: colors.border,
     overflow: 'hidden',
     marginBottom: 22,
+    shadowColor: '#1A1916',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 10,
+    elevation: 3,
   },
   boxImagem: {
     height: 155,
@@ -61,7 +68,8 @@ export const styles = StyleSheet.create({
     marginBottom: 4,
   },
   titulo: {
-    fontSize: 18,
+    fontFamily: serifFont,
+    fontSize: 19,
     fontWeight: '700',
     color: colors.textPrimary,
   },

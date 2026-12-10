@@ -5,12 +5,17 @@ export const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     backgroundColor: colors.surface,
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: colors.border,
     padding: 10,
     marginBottom: 12,
     alignItems: 'center',
+    shadowColor: '#1A1916',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 2,
   },
   boxImagem: {
     width: 84,

@@ -11,6 +11,8 @@ import {
 } from 'react-native';
 import { ButtonPrimary } from '../../components/ButtonPrimary';
 import { ButtonOutline } from '../../components/ButtonOutline';
+import { BrandLogo } from '../../components/BrandLogo';
+import { ChessDivider } from '../../components/ChessDivider';
 import { colors } from '../../themes/colors';
 import { styles } from './style';
 
@@ -48,16 +50,13 @@ export const LoginScreen = ({ onNavigateHome }) => {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.header}>
-          <View style={styles.brandRow}>
-            <Text style={styles.brandIcon}>♖</Text>
-            <Text style={styles.brandTitle}>GAMBITO</Text>
-          </View>
+          <BrandLogo tamanho="grande" mostrarSubtitulo />
           <Text style={styles.subtitle}>
             Cozinha artesanal & tabuleiro. Faça sua primeira jogada.
           </Text>
         </View>
 
-        <View style={styles.dividerDashed} />
+        <ChessDivider />
 
         <View style={styles.tabContainer}>
           <TouchableOpacity
@@ -154,7 +153,7 @@ export const LoginScreen = ({ onNavigateHome }) => {
           />
         </View>
 
-        <View style={styles.dividerDashed} />
+        <ChessDivider />
 
         <Text style={styles.clubText}>
           Acumule pontos a cada jogada e suba de nível no Clube Gambito.

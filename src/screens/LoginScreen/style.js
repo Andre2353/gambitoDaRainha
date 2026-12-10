@@ -36,6 +36,7 @@ export const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 19,
     color: colors.textSecondary,
+    marginTop: 10,
   },
   dividerDashed: {
     height: 1,

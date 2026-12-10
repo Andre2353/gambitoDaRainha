@@ -10,6 +10,8 @@ import {
 import { CardOffer } from '../../components/CardOffer';
 import { CardNewMove } from '../../components/CardNewMove';
 import { CardHouseMove } from '../../components/CardHouseMove';
+import { BrandLogo } from '../../components/BrandLogo';
+import { ChessDivider } from '../../components/ChessDivider';
 import { colors } from '../../themes/colors';
 import { styles } from './style';
 
@@ -104,8 +106,7 @@ export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onNavigateOrders, o
           </TouchableOpacity>
 
           <View style={styles.brandGroup}>
-            <Text style={styles.brandTitle}>GAMBITO</Text>
-            <Text style={styles.brandIcon}>♖</Text>
+            <BrandLogo tamanho="pequeno" />
             <TouchableOpacity
               style={styles.avatar}
               onPress={onNavigateProfile}
@@ -156,7 +157,7 @@ export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onNavigateOrders, o
           })}
         </ScrollView>
 
-        <View style={styles.divider} />
+        <ChessDivider />
 
         {/* Featured Offer */}
         {mostrarOferta ? (

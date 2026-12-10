@@ -1,5 +1,7 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Platform } from 'react-native';
 import { colors } from '../../themes/colors';
+
+const serifFont = Platform.OS === 'ios' ? 'Georgia' : 'serif';
 
 export const styles = StyleSheet.create({
   safeArea: {
@@ -18,7 +20,8 @@ export const styles = StyleSheet.create({
     marginBottom: 14,
   },
   titulo: {
-    fontSize: 22,
+    fontFamily: serifFont,
+    fontSize: 24,
     fontWeight: '700',
     color: colors.textPrimary,
   },
@@ -116,7 +119,8 @@ export const styles = StyleSheet.create({
     marginTop: 4,
   },
   sectionTitle: {
-    fontSize: 16,
+    fontFamily: serifFont,
+    fontSize: 17,
     fontWeight: '700',
     color: colors.textPrimary,
   },
