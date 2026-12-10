@@ -50,7 +50,7 @@ const HOUSE_MOVES = [
   },
 ];
 
-export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onNavigateOrders, onOpenDetails }) => {
+export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onNavigateOrders, onNavigateProfile, onOpenDetails }) => {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('Início');
@@ -75,9 +75,13 @@ export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onNavigateOrders, o
           <View style={styles.brandGroup}>
             <Text style={styles.brandTitle}>GAMBITO</Text>
             <Text style={styles.brandIcon}>♖</Text>
-            <View style={styles.avatar}>
+            <TouchableOpacity
+              style={styles.avatar}
+              onPress={onNavigateProfile}
+              activeOpacity={0.8}
+            >
               <Text style={styles.avatarText}>LM</Text>
-            </View>
+            </TouchableOpacity>
           </View>
         </View>
 

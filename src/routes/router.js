@@ -5,6 +5,7 @@ import { MenuScreen } from '../screens/MenuScreen';
 import { DetailsProductScreen } from '../screens/DetailsProductScreen';
 import { CartScreen } from '../screens/CartScreen';
 import { OrdersScreen } from '../screens/OrdersScreen';
+import { ProfileScreen } from '../screens/ProfileScreen';
 
 export const AppRouter = () => {
   const [currentRoute, setCurrentRoute] = useState('Login');
@@ -21,6 +22,15 @@ export const AppRouter = () => {
     setPreviousRoute(origem);
     setCurrentRoute('Cart');
   };
+
+  if (currentRoute === 'Profile') {
+    return (
+      <ProfileScreen
+        onBack={() => setCurrentRoute('Home')}
+        onLogout={() => setCurrentRoute('Login')}
+      />
+    );
+  }
 
   if (currentRoute === 'Orders') {
     return (
@@ -56,6 +66,7 @@ export const AppRouter = () => {
         onNavigateMenu={() => setCurrentRoute('Menu')}
         onNavigateCart={() => abrirSacola('Home')}
         onNavigateOrders={() => setCurrentRoute('Orders')}
+        onNavigateProfile={() => setCurrentRoute('Profile')}
         onOpenDetails={(produto) => abrirDetalhes(produto, 'Home')}
       />
     );
