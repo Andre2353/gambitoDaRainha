@@ -11,6 +11,11 @@ import { CardHouseMove } from '../../components/CardHouseMove';
 import { colors } from '../../themes/colors';
 import { styles } from './style';
 
+const IMG_FOCACCIA = require('../../assets/images/focaccia.jpg');
+const IMG_BURGER = require('../../assets/images/burger_gambito.jpg');
+const IMG_PIZZA_TORRE = require('../../assets/images/combo_abertura.jpg');
+const IMG_TIRAMISU = require('../../assets/images/tiramisu.jpg');
+
 const FILTROS = ['Vegetariano', 'Favoritos da casa', 'Até R$ 45'];
 
 const ABAS_SECAO = [
@@ -27,6 +32,8 @@ const ABERTURAS = [
     nota: '4.8',
     descricao: 'Fermentação longa, azeite...',
     preco: 'R$ 28,00',
+    precoValor: 28,
+    imagem: IMG_FOCACCIA,
   },
 ];
 
@@ -38,6 +45,8 @@ const MEIO_JOGO = [
     nota: '4.9',
     descricao: 'Blend angus na brasa, meia cura e...',
     preco: 'R$ 44,00',
+    precoValor: 44,
+    imagem: IMG_BURGER,
   },
   {
     id: '3',
@@ -46,6 +55,8 @@ const MEIO_JOGO = [
     nota: '4.9',
     descricao: 'Fermentação 48h, mozzarella de...',
     preco: 'R$ 52,00',
+    precoValor: 52,
+    imagem: IMG_PIZZA_TORRE,
   },
 ];
 
@@ -57,10 +68,12 @@ const FINAIS = [
     nota: '5.0',
     descricao: 'Mascarpone fresco, espresso da...',
     preco: 'R$ 32,00',
+    precoValor: 32,
+    imagem: IMG_TIRAMISU,
   },
 ];
 
-export const MenuScreen = ({ onNavigateHome, onNavigateCart, onOpenDetails }) => {
+export const MenuScreen = ({ onNavigateHome, onNavigateCart, onNavigateOrders, onOpenDetails }) => {
   const [busca, setBusca] = useState('');
   const [filtroAtivo, setFiltroAtivo] = useState('Favoritos da casa');
   const [abaAtiva, setAbaAtiva] = useState('Aberturas (Entradas)');
@@ -153,6 +166,7 @@ export const MenuScreen = ({ onNavigateHome, onNavigateCart, onOpenDetails }) =>
             nota={item.nota}
             descricao={item.descricao}
             preco={item.preco}
+            imagem={item.imagem}
             onAdd={() => setBagCount((prev) => prev + 1)}
             onPress={() =>
               onOpenDetails ? onOpenDetails(item) : Alert.alert(item.titulo, item.descricao)
@@ -175,6 +189,7 @@ export const MenuScreen = ({ onNavigateHome, onNavigateCart, onOpenDetails }) =>
             nota={item.nota}
             descricao={item.descricao}
             preco={item.preco}
+            imagem={item.imagem}
             onAdd={() => setBagCount((prev) => prev + 1)}
             onPress={() =>
               onOpenDetails ? onOpenDetails(item) : Alert.alert(item.titulo, item.descricao)
@@ -195,6 +210,7 @@ export const MenuScreen = ({ onNavigateHome, onNavigateCart, onOpenDetails }) =>
             nota={item.nota}
             descricao={item.descricao}
             preco={item.preco}
+            imagem={item.imagem}
             onAdd={() => setBagCount((prev) => prev + 1)}
             onPress={() =>
               onOpenDetails ? onOpenDetails(item) : Alert.alert(item.titulo, item.descricao)
@@ -237,6 +253,8 @@ export const MenuScreen = ({ onNavigateHome, onNavigateCart, onOpenDetails }) =>
                   onNavigateHome();
                 } else if (tab.label === 'Sacola' && onNavigateCart) {
                   onNavigateCart();
+                } else if (tab.label === 'Pedidos' && onNavigateOrders) {
+                  onNavigateOrders();
                 }
               }}
               activeOpacity={0.8}

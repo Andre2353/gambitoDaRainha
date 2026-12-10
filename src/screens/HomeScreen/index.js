@@ -13,12 +13,18 @@ import { CardHouseMove } from '../../components/CardHouseMove';
 import { colors } from '../../themes/colors';
 import { styles } from './style';
 
+const IMG_COMBO = require('../../assets/images/combo_abertura.jpg');
+const IMG_PIZZA_DAMA = require('../../assets/images/pizza_dama.jpg');
+const IMG_BURGER = require('../../assets/images/burger_gambito.jpg');
+const IMG_TIRAMISU = require('../../assets/images/tiramisu.jpg');
+const IMG_FOCACCIA = require('../../assets/images/focaccia.jpg');
+
 const CATEGORIES = ['Todos', 'Aberturas', 'Na Brasa', 'Pizzas'];
 
 const NEW_MOVES = [
-  { id: '1', code: 'F6', tag: 'Novo', title: 'Pizza Dama', price: 'R$ 58,00' },
-  { id: '2', code: 'G1', tag: 'Novo', title: 'Tiramisù', price: 'R$ 32,00' },
-  { id: '3', code: 'A3', tag: 'Novo', title: 'Focaccia', price: 'R$ 28,00' },
+  { id: '1', code: 'F6', tag: 'Novo', title: 'Pizza Dama', price: 'R$ 58,00', precoValor: 58, imagem: IMG_PIZZA_DAMA },
+  { id: '2', code: 'G1', tag: 'Novo', title: 'Tiramisù', price: 'R$ 32,00', precoValor: 32, imagem: IMG_TIRAMISU },
+  { id: '3', code: 'A3', tag: 'Novo', title: 'Focaccia', price: 'R$ 28,00', precoValor: 28, imagem: IMG_FOCACCIA },
 ];
 
 const HOUSE_MOVES = [
@@ -29,6 +35,8 @@ const HOUSE_MOVES = [
     rating: '4.9',
     description: 'Blend angus na brasa, meia cura e...',
     price: 'R$ 44,00',
+    precoValor: 44,
+    imagem: IMG_BURGER,
   },
   {
     id: '2',
@@ -37,10 +45,12 @@ const HOUSE_MOVES = [
     rating: '4.9',
     description: 'Fermentação 48h, mozzarella de...',
     price: 'R$ 52,00',
+    precoValor: 52,
+    imagem: IMG_COMBO,
   },
 ];
 
-export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onOpenDetails }) => {
+export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onNavigateOrders, onOpenDetails }) => {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('Início');
@@ -120,7 +130,20 @@ export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onOpenDetails }) =>
           titulo="Combo Abertura"
           preco="R$ 89,00"
           descricao="Pizza Torre + 2 tônicas de alecrim."
-          onPress={() => Alert.alert('Combo Abertura', 'Detalhes da oferta')}
+          imagem={IMG_COMBO}
+          onPress={() =>
+            onOpenDetails
+              ? onOpenDetails({
+                  codigo: 'E4',
+                  titulo: 'Combo Abertura',
+                  nota: '4.9',
+                  descricao: 'Pizza Torre + 2 tônicas de alecrim.',
+                  preco: 'R$ 89,00',
+                  precoValor: 89,
+                  imagem: IMG_COMBO,
+                })
+              : Alert.alert('Combo Abertura', 'Detalhes da oferta')
+          }
         />
 
         {/* Lances Novos */}
@@ -141,7 +164,20 @@ export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onOpenDetails }) =>
               tag={item.tag}
               titulo={item.title}
               preco={item.price}
-              onPress={() => Alert.alert(item.title, item.price)}
+              imagem={item.imagem}
+              onPress={() =>
+                onOpenDetails
+                  ? onOpenDetails({
+                      codigo: item.code,
+                      titulo: item.title,
+                      nota: '4.9',
+                      descricao: 'Novidade da temporada preparada na casa.',
+                      preco: item.price,
+                      precoValor: item.precoValor,
+                      imagem: item.imagem,
+                    })
+                  : Alert.alert(item.title, item.price)
+              }
             />
           ))}
         </ScrollView>
@@ -163,6 +199,7 @@ export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onOpenDetails }) =>
               nota={item.rating}
               descricao={item.description}
               preco={item.price}
+              imagem={item.imagem}
               onAdd={() => setBagCount((prev) => prev + 1)}
               onPress={() =>
                 onOpenDetails
@@ -172,6 +209,8 @@ export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onOpenDetails }) =>
                       nota: item.rating,
                       descricao: item.description,
                       preco: item.price,
+                      precoValor: item.precoValor,
+                      imagem: item.imagem,
                     })
                   : Alert.alert(item.title, item.description)
               }
@@ -198,6 +237,8 @@ export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onOpenDetails }) =>
                   onNavigateMenu();
                 } else if (tab.label === 'Sacola' && onNavigateCart) {
                   onNavigateCart();
+                } else if (tab.label === 'Pedidos' && onNavigateOrders) {
+                  onNavigateOrders();
                 } else {
                   setActiveTab(tab.label);
                 }

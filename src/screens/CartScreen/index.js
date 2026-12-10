@@ -4,6 +4,9 @@ import { CardCartItem } from '../../components/CardCartItem';
 import { ButtonPrimary } from '../../components/ButtonPrimary';
 import { styles } from './style';
 
+const IMG_BURGER = require('../../assets/images/burger_gambito.jpg');
+const IMG_PIZZA_TORRE = require('../../assets/images/combo_abertura.jpg');
+
 const ITENS_INICIAIS = [
   {
     id: '1',
@@ -11,6 +14,7 @@ const ITENS_INICIAIS = [
     detalhes: 'Ao ponto, Bacon...',
     valor: 51,
     quantidade: 1,
+    imagem: IMG_BURGER,
   },
   {
     id: '2',
@@ -18,6 +22,7 @@ const ITENS_INICIAIS = [
     detalhes: 'Fermentação 48h,...',
     valor: 52,
     quantidade: 1,
+    imagem: IMG_PIZZA_TORRE,
   },
 ];
 
@@ -25,7 +30,7 @@ const TAXA_ENTREGA = 7.9;
 
 const formatarPreco = (valor) => `R$ ${valor.toFixed(2).replace('.', ',')}`;
 
-export const CartScreen = ({ onBack }) => {
+export const CartScreen = ({ onBack, onFinishOrder }) => {
   const [itens, setItens] = useState(ITENS_INICIAIS);
 
   const alterarQuantidade = (id, delta) => {
@@ -83,6 +88,7 @@ export const CartScreen = ({ onBack }) => {
             detalhes={item.detalhes}
             preco={formatarPreco(item.valor * item.quantidade)}
             quantidade={item.quantidade}
+            imagem={item.imagem}
             onMenos={() => alterarQuantidade(item.id, -1)}
             onMais={() => alterarQuantidade(item.id, 1)}
           />
@@ -139,7 +145,13 @@ export const CartScreen = ({ onBack }) => {
       <View style={styles.bottomBar}>
         <ButtonPrimary
           titulo={`Fechar Jogada • ${formatarPreco(total)}`}
-          onPress={() => Alert.alert('Pedido confirmado', `Total: ${formatarPreco(total)}`)}
+          onPress={() => {
+            if (onFinishOrder) {
+              onFinishOrder();
+            } else {
+              Alert.alert('Pedido confirmado', `Total: ${formatarPreco(total)}`);
+            }
+          }}
         />
       </View>
     </View>

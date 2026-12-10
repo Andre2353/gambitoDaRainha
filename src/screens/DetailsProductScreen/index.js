@@ -11,6 +11,8 @@ import {
 import { colors } from '../../themes/colors';
 import { styles } from './style';
 
+const IMG_PADRAO = require('../../assets/images/burger_gambito.jpg');
+
 const PONTOS_CARNE = ['Ao ponto', 'Mal passado', 'Bem passado'];
 
 const EXTRAS = [
@@ -46,7 +48,7 @@ export const DetailsProductScreen = ({ produto, onBack }) => {
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Imagem do Produto */}
         <View style={styles.boxImagem}>
-          <Image source={produto?.imagem} style={styles.image} resizeMode="cover" />
+          <Image source={produto?.imagem || IMG_PADRAO} style={styles.image} resizeMode="cover" />
           <View style={styles.topActions}>
             <TouchableOpacity style={styles.circleButton} onPress={onBack} activeOpacity={0.8}>
               <Text style={styles.circleIcon}>←</Text>
