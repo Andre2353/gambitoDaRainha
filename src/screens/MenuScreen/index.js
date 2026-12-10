@@ -33,6 +33,8 @@ const ABERTURAS = [
     descricao: 'Fermentação longa, azeite...',
     preco: 'R$ 28,00',
     precoValor: 28,
+    vegetariano: true,
+    favorito: true,
     imagem: IMG_FOCACCIA,
   },
 ];
@@ -46,6 +48,8 @@ const MEIO_JOGO = [
     descricao: 'Blend angus na brasa, meia cura e...',
     preco: 'R$ 44,00',
     precoValor: 44,
+    vegetariano: false,
+    favorito: true,
     imagem: IMG_BURGER,
   },
   {
@@ -56,6 +60,8 @@ const MEIO_JOGO = [
     descricao: 'Fermentação 48h, mozzarella de...',
     preco: 'R$ 52,00',
     precoValor: 52,
+    vegetariano: true,
+    favorito: true,
     imagem: IMG_PIZZA_TORRE,
   },
 ];
@@ -69,6 +75,8 @@ const FINAIS = [
     descricao: 'Mascarpone fresco, espresso da...',
     preco: 'R$ 32,00',
     precoValor: 32,
+    vegetariano: true,
+    favorito: true,
     imagem: IMG_TIRAMISU,
   },
 ];
@@ -76,8 +84,31 @@ const FINAIS = [
 export const MenuScreen = ({ onNavigateHome, onNavigateCart, onNavigateOrders, onOpenDetails }) => {
   const [busca, setBusca] = useState('');
   const [filtroAtivo, setFiltroAtivo] = useState('Favoritos da casa');
-  const [abaAtiva, setAbaAtiva] = useState('Aberturas (Entradas)');
+  const [abaAtiva, setAbaAtiva] = useState('');
   const [bagCount, setBagCount] = useState(2);
+
+  const termo = busca.trim().toLowerCase();
+
+  const filtrarItem = (item) => {
+    const bateBusca =
+      !termo ||
+      item.titulo.toLowerCase().includes(termo) ||
+      item.descricao.toLowerCase().includes(termo);
+    const bateFiltro =
+      !filtroAtivo ||
+      (filtroAtivo === 'Vegetariano' && item.vegetariano) ||
+      (filtroAtivo === 'Favoritos da casa' && item.favorito) ||
+      (filtroAtivo === 'Até R$ 45' && item.precoValor <= 45);
+    return bateBusca && bateFiltro;
+  };
+
+  const aberturasFiltradas = ABERTURAS.filter(filtrarItem);
+  const meioJogoFiltrado = MEIO_JOGO.filter(filtrarItem);
+  const finaisFiltrados = FINAIS.filter(filtrarItem);
+
+  const mostrarAberturas = (!abaAtiva || abaAtiva === 'Aberturas (Entradas)') && aberturasFiltradas.length > 0;
+  const mostrarMeioJogo = (!abaAtiva || abaAtiva === 'Meio-Jogo (Burgers & Pizzas)') && meioJogoFiltrado.length > 0;
+  const mostrarFinais = (!abaAtiva || abaAtiva === 'Finais') && finaisFiltrados.length > 0;
 
   return (
     <View style={styles.safeArea}>
@@ -118,7 +149,7 @@ export const MenuScreen = ({ onNavigateHome, onNavigateCart, onNavigateOrders, o
               <TouchableOpacity
                 key={filtro}
                 style={[styles.filtroChip, ativo && styles.filtroChipAtivo]}
-                onPress={() => setFiltroAtivo(filtro)}
+                onPress={() => setFiltroAtivo(ativo ? '' : filtro)}
                 activeOpacity={0.85}
               >
                 <Text style={[styles.filtroTexto, ativo && styles.filtroTextoAtivo]}>
@@ -142,7 +173,7 @@ export const MenuScreen = ({ onNavigateHome, onNavigateCart, onNavigateOrders, o
               <TouchableOpacity
                 key={aba}
                 style={[styles.abaItem, ativa && styles.abaItemAtiva]}
-                onPress={() => setAbaAtiva(aba)}
+                onPress={() => setAbaAtiva(ativa ? '' : aba)}
                 activeOpacity={0.8}
               >
                 <Text style={[styles.abaTexto, ativa && styles.abaTextoAtivo]}>
@@ -154,69 +185,80 @@ export const MenuScreen = ({ onNavigateHome, onNavigateCart, onNavigateOrders, o
         </ScrollView>
 
         {/* 01 · Aberturas */}
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>01 · Aberturas (02)</Text>
-          <Text style={styles.sectionCode}>A1–A5</Text>
-        </View>
-        {ABERTURAS.map((item) => (
-          <CardHouseMove
-            key={item.id}
-            codigo={item.codigo}
-            titulo={item.titulo}
-            nota={item.nota}
-            descricao={item.descricao}
-            preco={item.preco}
-            imagem={item.imagem}
-            onAdd={() => setBagCount((prev) => prev + 1)}
-            onPress={() =>
-              onOpenDetails ? onOpenDetails(item) : Alert.alert(item.titulo, item.descricao)
-            }
-          />
-        ))}
-
-        <View style={styles.divider} />
+        {mostrarAberturas ? (
+          <>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>01 · Aberturas (02)</Text>
+              <Text style={styles.sectionCode}>A1–A5</Text>
+            </View>
+            {aberturasFiltradas.map((item) => (
+              <CardHouseMove
+                key={item.id}
+                codigo={item.codigo}
+                titulo={item.titulo}
+                nota={item.nota}
+                descricao={item.descricao}
+                preco={item.preco}
+                imagem={item.imagem}
+                onAdd={() => setBagCount((prev) => prev + 1)}
+                onPress={() =>
+                  onOpenDetails ? onOpenDetails(item) : Alert.alert(item.titulo, item.descricao)
+                }
+              />
+            ))}
+            <View style={styles.divider} />
+          </>
+        ) : null}
 
         {/* 02 · Meio-Jogo */}
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>02 · Meio-Jogo (03)</Text>
-          <Text style={styles.sectionCode}>C4–E5</Text>
-        </View>
-        {MEIO_JOGO.map((item) => (
-          <CardHouseMove
-            key={item.id}
-            codigo={item.codigo}
-            titulo={item.titulo}
-            nota={item.nota}
-            descricao={item.descricao}
-            preco={item.preco}
-            imagem={item.imagem}
-            onAdd={() => setBagCount((prev) => prev + 1)}
-            onPress={() =>
-              onOpenDetails ? onOpenDetails(item) : Alert.alert(item.titulo, item.descricao)
-            }
-          />
-        ))}
+        {mostrarMeioJogo ? (
+          <>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>02 · Meio-Jogo (03)</Text>
+              <Text style={styles.sectionCode}>C4–E5</Text>
+            </View>
+            {meioJogoFiltrado.map((item) => (
+              <CardHouseMove
+                key={item.id}
+                codigo={item.codigo}
+                titulo={item.titulo}
+                nota={item.nota}
+                descricao={item.descricao}
+                preco={item.preco}
+                imagem={item.imagem}
+                onAdd={() => setBagCount((prev) => prev + 1)}
+                onPress={() =>
+                  onOpenDetails ? onOpenDetails(item) : Alert.alert(item.titulo, item.descricao)
+                }
+              />
+            ))}
+          </>
+        ) : null}
 
         {/* 03 · Finais */}
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>03 · Finais (01)</Text>
-          <Text style={styles.sectionCode}>G1</Text>
-        </View>
-        {FINAIS.map((item) => (
-          <CardHouseMove
-            key={item.id}
-            codigo={item.codigo}
-            titulo={item.titulo}
-            nota={item.nota}
-            descricao={item.descricao}
-            preco={item.preco}
-            imagem={item.imagem}
-            onAdd={() => setBagCount((prev) => prev + 1)}
-            onPress={() =>
-              onOpenDetails ? onOpenDetails(item) : Alert.alert(item.titulo, item.descricao)
-            }
-          />
-        ))}
+        {mostrarFinais ? (
+          <>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>03 · Finais (01)</Text>
+              <Text style={styles.sectionCode}>G1</Text>
+            </View>
+            {finaisFiltrados.map((item) => (
+              <CardHouseMove
+                key={item.id}
+                codigo={item.codigo}
+                titulo={item.titulo}
+                nota={item.nota}
+                descricao={item.descricao}
+                preco={item.preco}
+                imagem={item.imagem}
+                onAdd={() => setBagCount((prev) => prev + 1)}
+                onPress={() =>
+                  onOpenDetails ? onOpenDetails(item) : Alert.alert(item.titulo, item.descricao)
+                }
+              />
+            ))}
+          </>
+        ) : null}
       </ScrollView>
 
       {/* Barra flutuante da sacola */}

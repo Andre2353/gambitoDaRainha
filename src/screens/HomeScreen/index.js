@@ -22,9 +22,9 @@ const IMG_FOCACCIA = require('../../assets/images/focaccia.jpg');
 const CATEGORIES = ['Todos', 'Aberturas', 'Na Brasa', 'Pizzas'];
 
 const NEW_MOVES = [
-  { id: '1', code: 'F6', tag: 'Novo', title: 'Pizza Dama', price: 'R$ 58,00', precoValor: 58, imagem: IMG_PIZZA_DAMA },
-  { id: '2', code: 'G1', tag: 'Novo', title: 'Tiramisù', price: 'R$ 32,00', precoValor: 32, imagem: IMG_TIRAMISU },
-  { id: '3', code: 'A3', tag: 'Novo', title: 'Focaccia', price: 'R$ 28,00', precoValor: 28, imagem: IMG_FOCACCIA },
+  { id: '1', code: 'F6', tag: 'Novo', title: 'Pizza Dama', price: 'R$ 58,00', precoValor: 58, categoria: 'Pizzas', imagem: IMG_PIZZA_DAMA },
+  { id: '2', code: 'G1', tag: 'Novo', title: 'Tiramisù', price: 'R$ 32,00', precoValor: 32, categoria: 'Aberturas', imagem: IMG_TIRAMISU },
+  { id: '3', code: 'A3', tag: 'Novo', title: 'Focaccia', price: 'R$ 28,00', precoValor: 28, categoria: 'Aberturas', imagem: IMG_FOCACCIA },
 ];
 
 const HOUSE_MOVES = [
@@ -36,6 +36,7 @@ const HOUSE_MOVES = [
     description: 'Blend angus na brasa, meia cura e...',
     price: 'R$ 44,00',
     precoValor: 44,
+    categoria: 'Na Brasa',
     imagem: IMG_BURGER,
   },
   {
@@ -46,7 +47,19 @@ const HOUSE_MOVES = [
     description: 'Fermentação 48h, mozzarella de...',
     price: 'R$ 52,00',
     precoValor: 52,
+    categoria: 'Pizzas',
     imagem: IMG_COMBO,
+  },
+  {
+    id: '3',
+    code: 'A2',
+    title: 'Focaccia Alecrim',
+    rating: '4.8',
+    description: 'Fermentação longa, azeite e flor de sal...',
+    price: 'R$ 28,00',
+    precoValor: 28,
+    categoria: 'Aberturas',
+    imagem: IMG_FOCACCIA,
   },
 ];
 
@@ -55,6 +68,24 @@ export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onNavigateOrders, o
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('Início');
   const [bagCount, setBagCount] = useState(2);
+
+  const termo = search.trim().toLowerCase();
+
+  const filtrarItem = (item) => {
+    const bateCategoria = selectedCategory === 'Todos' || item.categoria === selectedCategory;
+    const bateBusca =
+      !termo ||
+      item.title.toLowerCase().includes(termo) ||
+      (item.description && item.description.toLowerCase().includes(termo));
+    return bateCategoria && bateBusca;
+  };
+
+  const mostrarOferta =
+    (selectedCategory === 'Todos' || selectedCategory === 'Pizzas') &&
+    (!termo || 'combo abertura pizza torre'.includes(termo));
+
+  const lancesFiltrados = NEW_MOVES.filter(filtrarItem);
+  const jogadasFiltradas = HOUSE_MOVES.filter(filtrarItem);
 
   return (
     <View style={styles.safeArea}>
@@ -128,99 +159,109 @@ export const HomeScreen = ({ onNavigateMenu, onNavigateCart, onNavigateOrders, o
         <View style={styles.divider} />
 
         {/* Featured Offer */}
-        <CardOffer
-          codigo="E4"
-          desconto="20% OFF"
-          titulo="Combo Abertura"
-          preco="R$ 89,00"
-          descricao="Pizza Torre + 2 tônicas de alecrim."
-          imagem={IMG_COMBO}
-          onPress={() =>
-            onOpenDetails
-              ? onOpenDetails({
-                  codigo: 'E4',
-                  titulo: 'Combo Abertura',
-                  nota: '4.9',
-                  descricao: 'Pizza Torre + 2 tônicas de alecrim.',
-                  preco: 'R$ 89,00',
-                  precoValor: 89,
-                  imagem: IMG_COMBO,
-                })
-              : Alert.alert('Combo Abertura', 'Detalhes da oferta')
-          }
-        />
+        {mostrarOferta ? (
+          <CardOffer
+            codigo="E4"
+            desconto="20% OFF"
+            titulo="Combo Abertura"
+            preco="R$ 89,00"
+            descricao="Pizza Torre + 2 tônicas de alecrim."
+            imagem={IMG_COMBO}
+            onPress={() =>
+              onOpenDetails
+                ? onOpenDetails({
+                    codigo: 'E4',
+                    titulo: 'Combo Abertura',
+                    nota: '4.9',
+                    descricao: 'Pizza Torre + 2 tônicas de alecrim.',
+                    preco: 'R$ 89,00',
+                    precoValor: 89,
+                    imagem: IMG_COMBO,
+                  })
+                : Alert.alert('Combo Abertura', 'Detalhes da oferta')
+            }
+          />
+        ) : null}
 
         {/* Lances Novos */}
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Lances Novos</Text>
-          <Text style={styles.sectionTag}>TEMPORADA</Text>
-        </View>
+        {lancesFiltrados.length > 0 ? (
+          <>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>Lances Novos</Text>
+              <Text style={styles.sectionTag}>TEMPORADA</Text>
+            </View>
 
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.newMovesRow}
-        >
-          {NEW_MOVES.map((item) => (
-            <CardNewMove
-              key={item.id}
-              codigo={item.code}
-              tag={item.tag}
-              titulo={item.title}
-              preco={item.price}
-              imagem={item.imagem}
-              onPress={() =>
-                onOpenDetails
-                  ? onOpenDetails({
-                      codigo: item.code,
-                      titulo: item.title,
-                      nota: '4.9',
-                      descricao: 'Novidade da temporada preparada na casa.',
-                      preco: item.price,
-                      precoValor: item.precoValor,
-                      imagem: item.imagem,
-                    })
-                  : Alert.alert(item.title, item.price)
-              }
-            />
-          ))}
-        </ScrollView>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.newMovesRow}
+            >
+              {lancesFiltrados.map((item) => (
+                <CardNewMove
+                  key={item.id}
+                  codigo={item.code}
+                  tag={item.tag}
+                  titulo={item.title}
+                  preco={item.price}
+                  imagem={item.imagem}
+                  onPress={() =>
+                    onOpenDetails
+                      ? onOpenDetails({
+                          codigo: item.code,
+                          titulo: item.title,
+                          nota: '4.9',
+                          descricao: 'Novidade da temporada preparada na casa.',
+                          preco: item.price,
+                          precoValor: item.precoValor,
+                          imagem: item.imagem,
+                        })
+                      : Alert.alert(item.title, item.price)
+                  }
+                />
+              ))}
+            </ScrollView>
+          </>
+        ) : null}
 
         {/* Jogadas da Casa */}
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Jogadas da Casa</Text>
-          <TouchableOpacity onPress={() => Alert.alert('Mais pedidos', 'Ver todos')}>
-            <Text style={styles.sectionLink}>Mais pedidos</Text>
-          </TouchableOpacity>
-        </View>
+        {jogadasFiltradas.length > 0 ? (
+          <>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>Jogadas da Casa</Text>
+              <TouchableOpacity onPress={() => setSelectedCategory('Todos')}>
+                <Text style={styles.sectionLink}>Mais pedidos</Text>
+              </TouchableOpacity>
+            </View>
 
-        <View style={styles.houseMovesList}>
-          {HOUSE_MOVES.map((item) => (
-            <CardHouseMove
-              key={item.id}
-              codigo={item.code}
-              titulo={item.title}
-              nota={item.rating}
-              descricao={item.description}
-              preco={item.price}
-              imagem={item.imagem}
-              onAdd={() => setBagCount((prev) => prev + 1)}
-              onPress={() =>
-                onOpenDetails
-                  ? onOpenDetails({
-                      codigo: item.code,
-                      titulo: item.title,
-                      nota: item.rating,
-                      descricao: item.description,
-                      preco: item.price,
-                      precoValor: item.precoValor,
-                      imagem: item.imagem,
-                    })
-                  : Alert.alert(item.title, item.description)
-              }
-            />
-          ))}
-        </View>
+            <View style={styles.houseMovesList}>
+              {jogadasFiltradas.map((item) => (
+                <CardHouseMove
+                  key={item.id}
+                  codigo={item.code}
+                  titulo={item.title}
+                  nota={item.rating}
+                  descricao={item.description}
+                  preco={item.price}
+                  imagem={item.imagem}
+                  onAdd={() => setBagCount((prev) => prev + 1)}
+                  onPress={() =>
+                    onOpenDetails
+                      ? onOpenDetails({
+                          codigo: item.code,
+                          titulo: item.title,
+                          nota: item.rating,
+                          descricao: item.description,
+                          preco: item.price,
+                          precoValor: item.precoValor,
+                          imagem: item.imagem,
+                        })
+                      : Alert.alert(item.title, item.description)
+                  }
+                />
+              ))}
+            </View>
+          </>
+        ) : null}
       </ScrollView>
 
       {/* Bottom Navigation */}
