@@ -4,6 +4,7 @@ import { HomeScreen } from '../screens/HomeScreen';
 import { MenuScreen } from '../screens/MenuScreen';
 import { DetailsProductScreen } from '../screens/DetailsProductScreen';
 import { CartScreen } from '../screens/CartScreen';
+import { OrdersScreen } from '../screens/OrdersScreen';
 
 export const AppRouter = () => {
   const [currentRoute, setCurrentRoute] = useState('Login');
@@ -21,8 +22,23 @@ export const AppRouter = () => {
     setCurrentRoute('Cart');
   };
 
+  if (currentRoute === 'Orders') {
+    return (
+      <OrdersScreen
+        onNavigateHome={() => setCurrentRoute('Home')}
+        onNavigateMenu={() => setCurrentRoute('Menu')}
+        onNavigateCart={() => abrirSacola('Orders')}
+      />
+    );
+  }
+
   if (currentRoute === 'Cart') {
-    return <CartScreen onBack={() => setCurrentRoute(previousRoute)} />;
+    return (
+      <CartScreen
+        onBack={() => setCurrentRoute(previousRoute)}
+        onFinishOrder={() => setCurrentRoute('Orders')}
+      />
+    );
   }
 
   if (currentRoute === 'Details') {
@@ -39,6 +55,7 @@ export const AppRouter = () => {
       <HomeScreen
         onNavigateMenu={() => setCurrentRoute('Menu')}
         onNavigateCart={() => abrirSacola('Home')}
+        onNavigateOrders={() => setCurrentRoute('Orders')}
         onOpenDetails={(produto) => abrirDetalhes(produto, 'Home')}
       />
     );
@@ -49,6 +66,7 @@ export const AppRouter = () => {
       <MenuScreen
         onNavigateHome={() => setCurrentRoute('Home')}
         onNavigateCart={() => abrirSacola('Menu')}
+        onNavigateOrders={() => setCurrentRoute('Orders')}
         onOpenDetails={(produto) => abrirDetalhes(produto, 'Menu')}
       />
     );
